@@ -1,17 +1,15 @@
-open Falco
-open Falco.Routing
-open Microsoft.AspNetCore.Builder
+namespace Restaurant.Reservation
 
-let app = WebApplication.Create()
+module Program =
+    open Microsoft.AspNetCore.Builder
+    open Falco
+    open Falco.Routing
+    open Restaurant.Reservation.Edu.Response
 
-let endpoints =
-    [ get "/" (Response.ofPlainText "Hello World!")
-      // ^-- associate GET / to plain text HttpHandler
-      ]
+    let app = WebApplication.Create()
 
-app
-    .UseRouting()
-    .UseFalco(endpoints)
-    .Run(Response.ofPlainText "Not found")
+    let endpoints = [ get "/" (Response.ofPlainText "Hello World!") ]
 
-type Program = class end
+    app.UseRouting().UseFalco(endpoints).Run(Response.notFound)
+
+    type Program = class end
