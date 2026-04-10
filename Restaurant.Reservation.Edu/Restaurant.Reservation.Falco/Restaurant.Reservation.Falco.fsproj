@@ -2,6 +2,7 @@
 
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
+        <RootNamespace>Restaurant.Reservation.Edu</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>
