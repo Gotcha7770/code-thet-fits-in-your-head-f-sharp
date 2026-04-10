@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "Restaurant.Reservation.Edu", "Restaurant.Reservation.Edu\Restaurant.Reservation.Edu.fsproj", "{D51C159D-9E72-401F-BD80-E5D4634D9FE1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D51C159D-9E72-401F-BD80-E5D4634D9FE1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D51C159D-9E72-401F-BD80-E5D4634D9FE1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D51C159D-9E72-401F-BD80-E5D4634D9FE1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D51C159D-9E72-401F-BD80-E5D4634D9FE1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
