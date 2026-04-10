@@ -6,6 +6,7 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <Compile Include="Reservation.fs" />
         <Compile Include="Response.fs" />
         <Compile Include="Program.fs"/>
     </ItemGroup>

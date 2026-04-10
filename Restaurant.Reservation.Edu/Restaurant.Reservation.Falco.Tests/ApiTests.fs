@@ -1,6 +1,7 @@
-﻿module Tests
+﻿module Restaurant.Reservation.Edu.Tests.ApiTests
 
 open System.Net
+open System.Net.Http.Json
 open Microsoft.AspNetCore.Mvc.Testing
 open Restaurant.Reservation.Program
 open Xunit
@@ -29,4 +30,21 @@ type Tests(factory: WebApplicationFactory<Program>) =
             let! response = client.GetAsync("/not-defined")
 
             test <@ response.StatusCode = HttpStatusCode.NotFound @>
+        }
+        
+    [<Fact>]
+    member this.``Post Reservation should return 201``() =
+        task {
+            let client = factory.CreateClient()
+
+            let! response = client.PostAsJsonAsync(
+                "reservations",
+                {|
+                    date = "2023-03-10T19:00"
+                    email = "katinka@example.com"
+                    name = "Katinka"
+                    quantity = 2
+                |})
+
+            test <@ response.StatusCode = HttpStatusCode.Created @>
         }
