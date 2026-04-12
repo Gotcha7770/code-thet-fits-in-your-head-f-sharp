@@ -1,7 +1,8 @@
 ﻿module Restaurant.Reservation.Edu.Tests.ReservationTests
 
 open System
-open Restaurant.Reservation.Edu.Reservation
+open Restaurant.Reservation
+open Restaurant.Reservation.Domain
 open Xunit
 open Swensen.Unquote
 
@@ -9,8 +10,8 @@ open Swensen.Unquote
 let ``Should create Reservation`` () =
 
     let reservation =
-        { Id = Guid.NewGuid()
-          Date = DateTime(2023, 03, 10, 19, 00, 00)
+        { Id = 1
+          CreatedAt = DateTime(2023, 03, 10, 19, 00, 00)
           Email = "katinka@example.com"
           Name = "Katinka"
           Quantity = 2 }

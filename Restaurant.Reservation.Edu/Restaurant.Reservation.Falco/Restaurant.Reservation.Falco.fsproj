@@ -2,16 +2,21 @@
 
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
-        <RootNamespace>Restaurant.Reservation.Edu</RootNamespace>
+        <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     </PropertyGroup>
 
     <ItemGroup>
+        <Compile Include="Domain.fs" />
         <Compile Include="Reservation.fs" />
+        <Compile Include="Store.fs" />
         <Compile Include="Response.fs" />
         <Compile Include="Program.fs"/>
     </ItemGroup>
 
     <ItemGroup>
         <PackageReference Include="Falco" Version="5.*"/>
+        <PackageReference Include="SQLProvider" Version="1.5.17" />
+        <PackageReference Include="SQLProvider.PostgreSql" Version="1.5.17" />
+        <PackageReference Update="FSharp.Core" Version="10.1.201" />
     </ItemGroup>
 </Project>

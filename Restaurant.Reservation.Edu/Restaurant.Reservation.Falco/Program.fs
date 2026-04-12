@@ -1,17 +1,20 @@
 namespace Restaurant.Reservation
 
+open System
 open System.Net
 open Microsoft.AspNetCore.Builder
 open Falco
 open Falco.Routing
 open Microsoft.Extensions.DependencyInjection
-open Restaurant.Reservation.Edu.Response
+open Restaurant.Reservation.Domain
+open Restaurant.Reservation.Store
 
 module Program =
     let builder = WebApplication.CreateBuilder()
     
     builder.Services
         .AddAntiforgery()
+        .AddScoped<IStore<Guid, Reservation>, ReservationStore>()
         |> ignore
 
     let app = builder.Build()

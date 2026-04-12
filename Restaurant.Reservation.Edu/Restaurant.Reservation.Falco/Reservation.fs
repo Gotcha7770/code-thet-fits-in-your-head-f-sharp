@@ -1,13 +1,6 @@
-﻿namespace Restaurant.Reservation.Edu.Reservation
+﻿namespace Restaurant.Reservation
 
-open System
-
-type Reservation =
-    { Id: Guid
-      Date: DateTime
-      Email: string
-      Name: string
-      Quantity: int }
+open Domain
 
 module Reservation =
     let create(reservation: Reservation) = async { return reservation }
