@@ -2,7 +2,7 @@
 
 open System
 
-type Error = { Code: string; Message: string }
+type Error = { Code: int; Message: string }
 
 type Reservation =
     { Id: int

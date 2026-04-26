@@ -7,9 +7,10 @@
 
     <ItemGroup>
         <Compile Include="Domain.fs" />
-        <Compile Include="Reservation.fs" />
         <Compile Include="Store.fs" />
+        <Compile Include="SqlDataProviderStore.fs" />
         <Compile Include="Response.fs" />
+        <Compile Include="Reservation.fs" />
         <Compile Include="Program.fs"/>
     </ItemGroup>
 

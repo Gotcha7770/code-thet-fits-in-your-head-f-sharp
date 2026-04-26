@@ -1,30 +1,30 @@
 namespace Restaurant.Reservation
 
-open System
-open System.Net
-open Microsoft.AspNetCore.Builder
 open Falco
 open Falco.Routing
+open Microsoft.AspNetCore.Builder
 open Microsoft.Extensions.DependencyInjection
-open Restaurant.Reservation.Domain
+open Restaurant.Reservation.SqlDataProviderStore
 open Restaurant.Reservation.Store
 
 module Program =
+
     let builder = WebApplication.CreateBuilder()
-    
+
     builder.Services
         .AddAntiforgery()
-        .AddScoped<IStore<Guid, Reservation>, ReservationStore>()
+        .AddScoped<ReservationStore>(fun sp -> SqlDataProviderReservationStore.create())
         |> ignore
 
     let app = builder.Build()
 
     let endpoints = [
         get "/" (Response.ofPlainText "Hello World!")
-        post "/reservations" (Response.ofCode HttpStatusCode.Created)
+        post "/reservations" Reservation.create
     ]
 
-    app.UseRouting()
+    app.UseAntiforgery()
+        .UseRouting()
         .UseFalco(endpoints)
         .Run(Response.notFound)
 
